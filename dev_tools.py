@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 Dev Tools — центр разработчика: Regex Tester, HTTP Tester, JSON Toolkit,
-Diff Viewer, Hash Tool, DEC↔HEX — всё в одном окне.
+Diff Viewer, Hash Tool, DEC↔HEX, Timestamp, JWT Decoder, Color Converter — всё в одном окне.
 Веб-интерфейс: http://localhost:5056
 Закрыли вкладку — хаб и все утилиты выключаются сами (heartbeat, ~15 сек).
 """
@@ -28,6 +28,9 @@ TOOLS = {
     "hash":  {"name": "Hash Tool",     "port": 5054, "script": "hash_tool.py"},
     "dechex": {"name": "DEC ↔ HEX",    "port": 5055, "script": "dec_hex_converter.py",
                "args": ["--port", "5055", "--no-browser"]},
+    "ts":     {"name": "Timestamp",     "port": 5057, "script": "timestamp_converter.py"},
+    "jwt":    {"name": "JWT Decoder",   "port": 5058, "script": "jwt_decoder.py"},
+    "color":  {"name": "Color Converter", "port": 5059, "script": "color_converter.py"},
 }
 procs = {}
 procs_lock = threading.Lock()
@@ -99,6 +102,9 @@ HTML = r"""<!DOCTYPE html>
   <div class="item" id="item-diff" onclick="pick('diff', 5053)"><span class="dot"></span>Diff Viewer</div>
   <div class="item" id="item-hash" onclick="pick('hash', 5054)"><span class="dot"></span>Hash Tool</div>
   <div class="item" id="item-dechex" onclick="pick('dechex', 5055)"><span class="dot"></span>DEC ↔ HEX</div>
+  <div class="item" id="item-ts" onclick="pick('ts', 5057)"><span class="dot"></span>Timestamp</div>
+  <div class="item" id="item-jwt" onclick="pick('jwt', 5058)"><span class="dot"></span>JWT Decoder</div>
+  <div class="item" id="item-color" onclick="pick('color', 5059)"><span class="dot"></span>Color Converter</div>
   <div class="hint">Все утилиты — локально (127.0.0.1).<br>Закрыли вкладку — всё выключается само.</div>
 </div>
 <iframe id="frame"></iframe>
